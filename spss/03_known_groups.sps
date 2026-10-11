@@ -1,0 +1,8 @@
+GET FILE='../data/sample2_cfa_N241.sav'.
+DATASET NAME aipro WINDOW=FRONT.
+
+T-TEST GROUPS=ai_use(0 1)
+  /MISSING=ANALYSIS
+  /VARIABLES=AIB_sum SA_sum PDE_sum
+  /ES DISPLAY(TRUE)
+  /CRITERIA=CI(.95).

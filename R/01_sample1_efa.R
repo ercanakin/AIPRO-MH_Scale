@@ -1,0 +1,30 @@
+suppressMessages({library(psych); library(GPArotation)})
+d <- read.csv("../data/sample1_efa_N393.csv", check.names = FALSE)
+AIB <- c("m12", "m14", "m11", "m13", "m10", "m7", "m17", "m6")
+SA  <- c("m22", "m25", "m21", "m29", "m35", "m27", "m33")
+PDE <- c("m52", "m51", "m57", "m50", "m54", "m59")
+items <- c(AIB, SA, PDE)
+X <- d[, items]
+n <- nrow(X)
+skew <- range(apply(X, 2, psych::skew))
+kurt <- range(apply(X, 2, psych::kurtosi))
+R <- cor(X)
+max_r <- max(abs(R[upper.tri(R)]))
+k <- KMO(R)
+b <- cortest.bartlett(R, n = n)
+ev <- eigen(R)$values
+f <- fa(X, nfactors = 3, fm = "pa", rotate = "oblimin")
+L <- unclass(f$loadings)
+rel <- function(v) {
+  a <- psych::alpha(X[, v], warnings = FALSE)
+  o <- suppressWarnings(psych::omega(X[, v], nfactors = 1, plot = FALSE))
+  c(alpha = a$total$raw_alpha, omega = o$omega.tot, item_mean = mean(rowMeans(X[, v])),
+    sum_mean = mean(rowSums(X[, v])), sum_sd = sd(rowSums(X[, v])), mean_r = a$total$average_r)
+}
+print(n); print(skew); print(kurt); print(max_r)
+print(k$MSA); print(range(k$MSAi)); print(b)
+print(ev[1:6]); print(sum(ev > 1))
+print(round(L, 3)); print(round(f$uniquenesses, 3)); print(round(f$Phi, 3))
+print(c(chi = f$STATISTIC, df = f$dof, p = f$PVAL, RMSEA = f$RMSEA[1], RMSEA_lo = f$RMSEA[2], RMSEA_hi = f$RMSEA[3], TLI = f$TLI, BIC = f$BIC))
+print(round(rbind(AIB = rel(AIB), SA = rel(SA), PDE = rel(PDE)), 3))
+print(round(rbind(M = colMeans(X), SD = apply(X, 2, sd)), 2))

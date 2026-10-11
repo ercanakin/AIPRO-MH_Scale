@@ -1,0 +1,5 @@
+mplus/*.out
+mplus/difftest_cfa3.dat
+mplus/results_cfa3_wlsmv.dat
+mplus/results_cfa3_mlr.dat
+CLAUDE.md
