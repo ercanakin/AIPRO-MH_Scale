@@ -6,29 +6,32 @@ Data and analysis code for *Development and Validation of the Artificial Intelli
 
 ```
 data/
-  sample1_efa_N393.csv      Sample 1 (exploratory factor analysis), N = 393
-  sample2_cfa_N241.csv      Sample 2 (confirmatory factor analysis and validity), N = 241
-  sample2_cfa_N241.sav      Sample 2, SPSS format with variable and value labels
+  sample1_efa_N393.csv Sample 1 (exploratory factor analysis), N = 393
+  sample2_cfa_N241.csv Sample 2 (confirmatory factor analysis and validity), N = 241
+  sample2_cfa_N241.sav Sample 2, SPSS format with variable and value labels
 mplus/
-  aipromh_241.dat           Sample 2 data file read by the Mplus inputs
-  01_cfa3_wlsmv.inp         Three correlated factors, WLSMV (main model)
-  02_cfa1_wlsmv.inp         Single factor, WLSMV
-  03_cfa3_orthogonal_wlsmv.inp  Three uncorrelated factors, WLSMV
-  04_cfa3_mlr.inp           Three correlated factors, MLR (sensitivity analysis)
-  05_cfa2_wlsmv.inp         Two correlated factors, WLSMV
+  aipromh_241.dat Sample 2 data file read by the Mplus inputs
+  01_cfa3_wlsmv.inp Three correlated factors, WLSMV (main model)
+  02_cfa1_wlsmv.inp Single factor, WLSMV
+  03_cfa3_orthogonal_wlsmv.inp Three uncorrelated factors, WLSMV
+  04_cfa3_mlr.inp Three correlated factors, MLR (sensitivity analysis)
+  05_cfa2_wlsmv.inp Two correlated factors, WLSMV
 spss/
   01_descriptives_reliability.sps
   02_correlations_regression.sps
   03_known_groups.sps
 R/
-  01_sample1_efa.R
-  02_sample2_supplementary_tests.R
-  03_sample2_cr_ave_htmt.R
+  01_sample1_efa.R Sample 1, principal axis factoring of the Pearson matrix
+  02_sample2_supplementary_tests.R Sample 2, Breusch-Pagan test, HC3 regression, VIF
+  03_sample2_cr_ave_htmt.R Sample 2, CR, AVE and HTMT from the Mplus output
+  04_sample1_polychoric_efa.R Sample 1, polychoric re-analysis of the 21 retained items (KMO, Bartlett, Velicer MAP, 2-, 3- and 4-factor solutions, congruence, ordinal alpha and omega)
+  05_parallel_analysis_polychoric.R Sample 1, permutation-based parallel analysis on the polychoric matrix
+  06_sample2_incremental_validity.R Sample 2, hierarchical logistic regression of AI use on AIAS-4 and the three subscales (incremental validity)
 ```
 
 Run `mplus/01_cfa3_wlsmv.inp` first; it writes the DIFFTEST file used by the other Mplus inputs and the output read by `R/03_sample2_cr_ave_htmt.R`. SPSS and R scripts use paths relative to their own folder.
 
-Software: Mplus 8.3, IBM SPSS Statistics 27, R 4.3.3 (psych, GPArotation, lmtest, sandwich, car).
+Software: Mplus 8.3, IBM SPSS Statistics 27, R 4.3.3 (psych 2.4.1, GPArotation 2024.2-1, lmtest, sandwich, car, pROC).
 
 Demographic variables (age, gender, profession, professional experience, work setting) are not shared, to protect participant confidentiality. None of the analyses in this repository use them; sample characteristics are reported in Table 1 of the article.
 
@@ -40,7 +43,7 @@ Demographic variables (age, gender, profession, professional experience, work se
 |---|---|
 | AI_Use | 0 = no, 1 = yes |
 | m6, m7, m10, m11, m12, m13, m14, m17 | Artificial Intelligence Benefit items (pilot-form numbering); 1–5 |
-| m21, m22, m25, m27, m29, m33, m35 | Security Anxiety items; 1–5 |
+| m21, m22, m25, m27, m29, m33, m35 | Security Concern items; 1–5 |
 | m50, m51, m52, m54, m57, m59 | Professional Development Expectation items; 1–5 |
 | AIB_sum, SA_sum, PDE_sum | subscale totals |
 

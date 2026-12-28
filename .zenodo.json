@@ -1,0 +1,17 @@
+{
+  "title": "AIPRO-MH Scale: data and analysis code for the Artificial Intelligence Perception Scale for Mental Health Professionals",
+  "upload_type": "dataset",
+  "description": "Item-level data of two samples of mental health professionals in Türkiye (Sample 1, N = 393, 59-item pilot form; Sample 2, N = 241, 21-item final form with validity measures) and the Mplus, SPSS and R code used in Development and Validation of the Artificial Intelligence Perception Scale for Mental Health Professionals (AIPRO-MH), Frontiers in Psychology. Demographic variables are not included.",
+  "creators": [
+    {"name": "Metin, Ahmet", "affiliation": "Erciyes University"},
+    {"name": "Ayyıldız, Hasan", "affiliation": "Erciyes University"},
+    {"name": "Börklüoğlu, Neriman Selver", "affiliation": "Hacettepe University"},
+    {"name": "Boranlı, Ece Nur", "affiliation": "Eskişehir Osmangazi University"},
+    {"name": "Akın, Ercan", "affiliation": "Ministry of National Education, Türkiye"},
+    {"name": "Oğuz, Gülay", "affiliation": "Gülay Oğuz Clinic"},
+    {"name": "Özdemir, Ezgi", "affiliation": "Gülay Oğuz Clinic"}
+  ],
+  "license": "cc-by-4.0",
+  "keywords": ["artificial intelligence", "mental health professionals", "scale development", "psychometrics", "factor analysis", "Türkiye"],
+  "access_right": "open"
+}
